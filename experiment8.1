@@ -1,0 +1,75 @@
+
+#include <iostream>
+using namespace std;
+
+class Vehicle
+{
+protected:
+    string brand;
+
+public:
+    void getVehicle()
+    {
+        cout << "Enter Brand: ";
+        cin >> brand;
+    }
+
+    void showVehicle()
+    {
+        cout << "Brand: " << brand << endl;
+    }
+};
+
+class Car : public Vehicle
+{
+protected:
+    int speed;
+
+public:
+    void getCar()
+    {
+        getVehicle();
+
+        cout << "Enter Speed: ";
+        cin >> speed;
+    }
+
+    void showCar()
+    {
+        showVehicle();
+        cout << "Speed: " << speed << " km/h" << endl;
+    }
+};
+
+class ElectricCar : public Car
+{
+    int battery;
+
+public:
+    void getElectricCar()
+    {
+        getCar();
+
+        cout << "Enter Battery Capacity: ";
+        cin >> battery;
+    }
+
+    void showElectricCar()
+    {
+        showCar();
+        cout << "Battery Capacity: " << battery << " kWh" << endl;
+    }
+};
+
+int main()
+{
+    ElectricCar e;
+
+    e.getElectricCar();
+
+    cout << "\nElectric Car Details:" << endl;
+    e.showElectricCar();
+
+    return 0;
+}
+
